@@ -1,0 +1,43 @@
+
+#' 清空rds_edi_DESADV_input
+#'
+#' @param token
+
+#' @param dms_token
+#'
+#' @return 无返回值
+#' @export
+#'
+#' @examples
+#' EdiDelivery_input_delete()
+EdiDelivery_input_delete<- function(erp_token) {
+
+  sql=paste0("truncate table rds_t_edi_DESADV_input ")
+
+  res=tsda::sql_delete2(token = erp_token,sql_str =sql )
+  return(res)
+}
+
+
+
+
+
+#' 插入数据rds_edi_DESADV
+#'
+#' @param token
+
+#' @param erp_token
+#'
+#' @return 无返回值
+#' @export
+#'
+#' @examples
+#' EdiDelivery_upload()
+EdiDelivery_upload<- function(erp_token) {
+
+  sql=paste0(" exec rds_proc_edi_DESADV ")
+
+  res=tsda::sql_update2(token = erp_token,sql_str =sql )
+  return(res)
+}
+
