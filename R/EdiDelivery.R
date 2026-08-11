@@ -67,3 +67,25 @@ EdiDelivery_delete<- function(erp_token,FDeliveryNoteNumber) {
 }
 
 
+#' 查询数据
+#'
+#' @param token
+
+#' @param erp_token
+#'
+#' @param FDeliveryNoteNumber
+#'
+#' @return 无返回值
+#' @export
+#'
+#' @examples
+#' EdiDelivery_view()
+EdiDelivery_view<- function(erp_token,FDeliveryNoteNumber) {
+
+  sql=paste0(" exec rds_edi_DESADV_view '",FDeliveryNoteNumber,"'   ")
+
+  res=tsda::sql_select2(token = erp_token,sql =sql )
+  return(res)
+}
+
+

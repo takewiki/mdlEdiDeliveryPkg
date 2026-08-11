@@ -3,3 +3,4 @@
 export(EdiDelivery_delete)
 export(EdiDelivery_input_delete)
 export(EdiDelivery_upload)
+export(EdiDelivery_view)
